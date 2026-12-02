@@ -54,3 +54,22 @@ jobs:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  notify-failure:
+    # 앞 단계(검사 또는 배포)가 실패했을 때만 돌고, 둘 다 성공하면 건너뜁니다.
+    # PR 검사(빨강)는 PR 화면에서 보이므로, main 병합 · 예약 · 수동 실행이 실패했을 때만 이슈를 엽니다.
+    needs: [check, deploy]
+    if: ${{ always() && github.event_name != 'pull_request' && (needs.check.result == 'failure' || needs.deploy.result == 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: 실패 이슈 열기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          DAY=$(TZ=Asia/Seoul date +"%Y-%m-%d %H:%M")
+          gh issue create --repo "${{ github.repository }}" \
+            --title "[자동] 실행 실패 — $DAY · 실행 링크" \
+            --body "check-deploy 실행이 실패했습니다. 화면의 판(커밋 앞 7자리)은 그대로 남아 있습니다. 실행 링크: $RUN_URL (판: ${GITHUB_SHA::7})"
