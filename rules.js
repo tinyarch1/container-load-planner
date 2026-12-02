@@ -7,7 +7,7 @@ function plan(ct,pl,pw,ph,D,W,gap,margin){
   const per=Math.floor(a/D)*Math.floor(b/D);
   const along=Math.floor(CL/a),across=Math.floor(CW/b);
   const s=CL-along*a; const sr=Math.floor(s/D)*Math.floor(b/D);
-  let n=0; while(ph+(n+1)*W+n*gap<lim) n++;
+  let n=0; while(ph+(n+1)*W+n*gap<=lim) n++;
   const full=along*across, half=sr>0?across:0;
   const cap=full*per*n+half*sr*n;
   const h=n>0?ph+n*W+(n-1)*gap:0;
