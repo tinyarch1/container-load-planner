@@ -26,7 +26,7 @@
 | 실패 알림 | main 병합 · 예약 · 수동 실행에서 검사 또는 배포가 실패했을 때만 | 「[자동] 실행 실패 — 날짜 · 실행 링크」 이슈가 자동으로 열리고, GitHub 알림 설정에 따라 메일도 옴 |
 
 ## ④ 데이터 규칙과 검사표의 위치, 규칙을 바꾸는 순서
-- 데이터 규칙 설명: docs/data/RULES.md · 데이터: docs/data/rolls.csv · 손 정답: docs/data/손정답.md
+- 데이터 규칙 설명: docs/data/RULES.md · 데이터: docs/data/rolls.csv · 손 정답: tests/cases.md (같은 파일이 검사표입니다)
 - 처리 코드(규칙)는 rules.js 한 곳에만 있고, 화면(index.html)과 검사(tests/check.js)가 같은 코드를 씁니다.
 - 검사표: tests/cases.md (10줄, 손으로 먼저 계산한 기대값)
 - 규칙을 바꾸는 순서: ① RULES.md와 검사표에 기대값을 먼저 적는다 → ② 브랜치에서 rules.js를 고치고 PR을 연다 → ③ PR의 검사가 초록인지 본다 → ④ 병합한다 → ⑤ 사이트 맨 아래 판(커밋 7자리)이 바뀌었는지 확인한다.
