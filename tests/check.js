@@ -25,15 +25,16 @@ function actual(c) {
   return `컨테이너당 ${p.cap}`;
 }
 
+const EXPECT_LINES = 11; // 검사표 줄 수. 줄을 더하면 이 숫자도 같이 고칩니다.
 let pass = 0; const fails = [];
 for (const c of cases) {
   const a = actual(c);
   if (a === c.expect) pass++; else fails.push(`${c.no}번 줄 · 기대 [${c.expect}] · 실제 [${a}]`);
 }
-console.log(`10줄 중 통과 ${pass} (검사표 ${cases.length}줄)`);
+console.log(`${EXPECT_LINES}줄 중 통과 ${pass} (검사표 ${cases.length}줄)`);
 fails.forEach(f => console.log('실패: ' + f));
-const ok = fails.length === 0 && cases.length === 10;
-if (!ok && cases.length !== 10) console.log(`실패: 검사표가 10줄이 아닙니다(${cases.length}줄)`);
+const ok = fails.length === 0 && cases.length === EXPECT_LINES;
+if (!ok && cases.length !== EXPECT_LINES) console.log(`실패: 검사표가 ${EXPECT_LINES}줄이 아닙니다(${cases.length}줄)`);
 
 const i = process.argv.indexOf('--status');
 if (i > 0 && ok) {

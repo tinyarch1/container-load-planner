@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: 검사표 10줄 돌리기
+      - name: 검사표 11줄 돌리기
         run: node tests/check.js
 
   deploy:
